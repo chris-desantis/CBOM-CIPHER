@@ -1,0 +1,61 @@
+# Discovery only: findings do not establish FIPS validation.
+rules:
+  - id: cipher-python-legacy-hash
+    languages: [python]
+    severity: WARNING
+    message: Legacy hash detected; review purpose and policy restrictions.
+    metadata:
+      category: cryptographic-discovery
+      algorithms: [MD5, SHA-1]
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+      - pattern: hashes.MD5(...)
+      - pattern: hashes.SHA1(...)
+  - id: cipher-python-sha2
+    languages: [python]
+    severity: INFO
+    message: SHA-2 hash detected; inventory implementation and usage.
+    metadata:
+      category: cryptographic-discovery
+    pattern-either:
+      - pattern: hashlib.sha256(...)
+      - pattern: hashlib.sha384(...)
+      - pattern: hashlib.sha512(...)
+      - pattern: hashes.SHA256(...)
+      - pattern: hashes.SHA384(...)
+      - pattern: hashes.SHA512(...)
+  - id: cipher-python-aes
+    languages: [python]
+    severity: INFO
+    message: AES usage detected; review key size, mode and module validation.
+    metadata:
+      category: cryptographic-discovery
+      algorithm: AES
+    pattern-either:
+      - pattern: algorithms.AES(...)
+      - pattern: AESGCM(...)
+      - pattern: AES.new(...)
+  - id: cipher-python-rsa
+    languages: [python]
+    severity: INFO
+    message: RSA key generation detected; inventory key size and quantum migration risk.
+    metadata:
+      category: cryptographic-discovery
+      algorithm: RSA
+      quantum_vulnerable: true
+    pattern-either:
+      - pattern: rsa.generate_private_key(...)
+      - pattern: RSA.generate(...)
+  - id: cipher-python-elliptic-curve
+    languages: [python]
+    severity: INFO
+    message: Elliptic curve cryptography detected; review curve and quantum migration risk.
+    metadata:
+      category: cryptographic-discovery
+      algorithm: ECC
+      quantum_vulnerable: true
+    pattern-either:
+      - pattern: ec.generate_private_key(...)
+      - pattern: ec.ECDSA(...)
+      - pattern: ECC.generate(...)
