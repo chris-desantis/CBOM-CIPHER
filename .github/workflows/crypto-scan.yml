@@ -47,6 +47,37 @@ jobs:
                   summary.write(f"| {rule} | {count} |\n")
               summary.write("\nDiscovery only; not proof of FIPS validation or complete cryptographic coverage.\n")
           PY
+      - name: Generate CycloneDX CBOM
+        run: python scripts/generate_cbom.py reports/crypto-findings.json reports/cbom.json
+      - name: Validate CycloneDX 1.6 schema
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          from jsonschema import Draft7Validator
+          from referencing import Registry, Resource
+          from referencing.jsonschema import DRAFT7
+          base = "https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/"
+          registry = Registry()
+          for name in ("bom-1.6.schema.json", "spdx.schema.json", "jsf-0.82.schema.json"):
+              with urllib.request.urlopen(base + name, timeout=30) as response:
+                  schema = json.load(response)
+              resource = Resource.from_contents(schema, default_specification=DRAFT7)
+              for uri in (base + name, "http://cyclonedx.org/schema/" + name, "https://cyclonedx.org/schema/" + name):
+                  registry = registry.with_resource(uri, resource)
+              if name == "bom-1.6.schema.json":
+                  bom_schema = schema
+          with open("reports/cbom.json") as f:
+              Draft7Validator(bom_schema, registry=registry).validate(json.load(f))
+          print("CycloneDX 1.6 schema validation passed")
+          PY
+      - name: Upload CBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: cipher-cbom
+          path: reports/cbom.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload discovery report
         if: always()
         uses: actions/upload-artifact@v4
