@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "mode": "report-only",
+  "rules": {
+    "MD5": "restricted",
+    "SHA-1": "restricted",
+    "Legacy hash (MD5 or SHA-1)": "restricted",
+    "SHA-256": "conditionally-acceptable",
+    "SHA-384": "conditionally-acceptable",
+    "SHA-512": "conditionally-acceptable",
+    "SHA-2": "needs-review",
+    "AES": "needs-review",
+    "AES-256-GCM": "conditionally-acceptable",
+    "RSA": "needs-review",
+    "ECC": "needs-review"
+  },
+  "pqcFamilies": [
+    "RSA",
+    "ECC",
+    "ECDSA"
+  ],
+  "notes": "Prototype only. Restricted findings require context review; no FIPS validation. Unknown assets require review."
+}
