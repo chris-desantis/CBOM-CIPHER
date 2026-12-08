@@ -22,6 +22,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test policy engine
+        run: python -m unittest discover -s tests -v
       - name: Install Semgrep
         run: python -m pip install 'setuptools==80.9.0' 'semgrep==1.100.0'
       - name: Validate discovery rules
@@ -71,6 +73,15 @@ jobs:
               Draft7Validator(bom_schema, registry=registry).validate(json.load(f))
           print("CycloneDX 1.6 schema validation passed")
           PY
+      - name: Assess cryptographic policy
+        run: python scripts/assess_cbom.py reports/cbom.json reports/crypto-assessment.json
+      - name: Upload policy assessment
+        uses: actions/upload-artifact@v4
+        with:
+          name: cipher-crypto-assessment
+          path: reports/crypto-assessment.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload CBOM
         uses: actions/upload-artifact@v4
         with:
