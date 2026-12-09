@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 FAMILIES = {
+    "cipher-python-md5": ("MD5", "hash"),
+    "cipher-python-sha1": ("SHA-1", "hash"),
     "cipher-python-legacy-hash": ("Legacy hash (MD5 or SHA-1)", "hash"),
     "cipher-python-sha2": ("SHA-2", "hash"),
     "cipher-python-aes": ("AES", None),
