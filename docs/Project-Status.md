@@ -4,6 +4,10 @@
 
 **As of December 7, 2026 (Mountain Time)**
 
+## Latest verified update — December 8, 2026 (MT)
+
+[Run #13](https://github.com/chris-desantis/CBOM-CIPHER/actions/runs/48225866011) passed all stages: six rules, 13 findings, six assets, two restricted, four needs-review, two PQC candidates, eight tests passed. Policy is report-only; enforcement, FIPS evidence, AWS inventory and dashboard remain future work. MD5 and SHA-1 now have independent asset IDs. Next: metadata enrichment and context-aware assessment. See [findings](Findings-and-Notes.md) and [user guide](User-Guide.md). The earlier status below is retained as historical evidence.
+
 ## Executive summary
 The automated discovery-to-CBOM pipeline has successfully completed its first integrated run. GitHub Actions confirms CycloneDX 1.6 schema validation and upload of both artifacts.
 
