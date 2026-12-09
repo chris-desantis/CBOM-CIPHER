@@ -1,16 +1,24 @@
 # Discovery only: findings do not establish FIPS validation.
 rules:
-  - id: cipher-python-legacy-hash
+  - id: cipher-python-md5
     languages: [python]
     severity: WARNING
-    message: Legacy hash detected; review purpose and policy restrictions.
+    message: MD5 detected; review purpose and policy restrictions.
     metadata:
       category: cryptographic-discovery
-      algorithms: [MD5, SHA-1]
+      algorithm: MD5
     pattern-either:
       - pattern: hashlib.md5(...)
-      - pattern: hashlib.sha1(...)
       - pattern: hashes.MD5(...)
+  - id: cipher-python-sha1
+    languages: [python]
+    severity: WARNING
+    message: SHA-1 detected; review purpose and policy restrictions.
+    metadata:
+      category: cryptographic-discovery
+      algorithm: SHA-1
+    pattern-either:
+      - pattern: hashlib.sha1(...)
       - pattern: hashes.SHA1(...)
   - id: cipher-python-sha2
     languages: [python]
