@@ -1,5 +1,15 @@
 # CBOM-CIPHER
 
+## Project documentation
+
+- [Documentation home](docs/Home.md)
+- [Plan and Roadmap](docs/Plan-and-Roadmap.md)
+- [Project Status](docs/Project-Status.md)
+- [Findings and Technical Notes](docs/Findings-and-Notes.md)
+- [User Guide — Running a CBOM Scan](docs/User-Guide.md)
+
+The latest verified implementation is documented in Project Status; the original planning text below is retained.
+
 A learning-oriented proof of concept for cryptographic asset discovery, Cryptographic Bill of Materials (CBOM) generation, and risk assessment.
 
 Five-week prototype, **Dec 7, 2026 through Jan 14, 2026**, to show the cyber/CCM team a cryptography inventory. This is not a new application. The work scans the synthetic fixture in this repo, stores the CBOM in GitHub, fails a pull request when weak crypto shows up, then adds a sandbox AWS inventory and a results page for the demo.
