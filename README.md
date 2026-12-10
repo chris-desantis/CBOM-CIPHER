@@ -1,5 +1,9 @@
 # CBOM-CIPHER
 
+## Dashboard
+
+[Open the CBOM security dashboard](dashboard/README.md) | [Latest scan snapshot](dashboard/latest.md)
+
 ## Project documentation
 
 - [Documentation home](docs/Home.md)
