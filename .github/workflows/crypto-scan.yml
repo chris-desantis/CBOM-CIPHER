@@ -74,6 +74,7 @@ jobs:
           print("CycloneDX 1.6 schema validation passed")
           PY
       - name: Assess cryptographic policy
+        id: assessment
         run: python scripts/assess_cbom.py reports/cbom.json reports/crypto-assessment.json
       - name: Upload policy assessment
         uses: actions/upload-artifact@v4
@@ -95,5 +96,18 @@ jobs:
         with:
           name: cipher-crypto-findings
           path: reports/crypto-findings.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Render CBOM dashboard
+        if: always()
+        env:
+          CIPHER_SCAN_OUTCOME: ${{ steps.assessment.outcome }}
+        run: python scripts/render_dashboard.py
+      - name: Upload CBOM dashboard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cipher-dashboard
+          path: reports/dashboard.md
           if-no-files-found: warn
           retention-days: 7
