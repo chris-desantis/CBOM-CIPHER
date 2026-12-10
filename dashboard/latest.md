@@ -1,7 +1,7 @@
 # Project Cipher | CBOM dashboard
 
-Run: 24
-Commit: db9aa2a76eb0f146d1188347106ab2d058249a5e
+Run: 26
+Commit: 1a839e333974da9179ee8d2478dfa71773ae66c9
 
 **Evidence available — report-only policy**
 
@@ -42,7 +42,7 @@ Commit: db9aa2a76eb0f146d1188347106ab2d058249a5e
 | rules.cipher-python-elliptic-curve | samples/crypto_demo.py | 28 |
 | rules.cipher-python-sha2 | samples/crypto_demo.py | 28 |
 
-CBOM timestamp: 2026-12-10T17:22:36.429534+00:00
+CBOM timestamp: 2026-12-10T20:04:50.711845+00:00
 
 Policy version: 0.1.0
 

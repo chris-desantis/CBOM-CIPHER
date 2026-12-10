@@ -1,0 +1,80 @@
+{
+  "policy-version": "0.1.0",
+  "mode": "report-only",
+  "asset-count": 6,
+  "status-counts": {
+    "needs-review": 4,
+    "restricted": 2
+  },
+  "pqc-candidates": 2,
+  "coverage": "Partial static inventory; absence of findings is not proof of compliance",
+  "findings": [
+    {
+      "name": "AES",
+      "bom-ref": "crypto:c6e3fa49-6e66-5f27-ab6e-5cdec83b41b9",
+      "status": "needs-review",
+      "pqc-migration-candidate": false,
+      "fips-validation": "not-assessed",
+      "source-locations": [
+        "samples/crypto_demo.py:16:11"
+      ]
+    },
+    {
+      "name": "ECC",
+      "bom-ref": "crypto:9a86ec77-d695-50c4-8e52-cf3d79d789ab",
+      "status": "needs-review",
+      "pqc-migration-candidate": true,
+      "fips-validation": "not-assessed",
+      "source-locations": [
+        "samples/crypto_demo.py:26:14",
+        "samples/crypto_demo.py:27:35",
+        "samples/crypto_demo.py:28:49"
+      ]
+    },
+    {
+      "name": "MD5",
+      "bom-ref": "crypto:36361907-780b-5238-9955-a4c6a3ec0fb9",
+      "status": "restricted",
+      "pqc-migration-candidate": false,
+      "fips-validation": "not-assessed",
+      "source-locations": [
+        "samples/crypto_demo.py:11:5"
+      ]
+    },
+    {
+      "name": "RSA",
+      "bom-ref": "crypto:7af299c2-5063-5ff8-b6e7-bc52700a48f4",
+      "status": "needs-review",
+      "pqc-migration-candidate": true,
+      "fips-validation": "not-assessed",
+      "source-locations": [
+        "samples/crypto_demo.py:21:15"
+      ]
+    },
+    {
+      "name": "SHA-1",
+      "bom-ref": "crypto:7b4a12bc-2a49-597d-b458-43eef30fb99f",
+      "status": "restricted",
+      "pqc-migration-candidate": false,
+      "fips-validation": "not-assessed",
+      "source-locations": [
+        "samples/crypto_demo.py:12:5"
+      ]
+    },
+    {
+      "name": "SHA-2",
+      "bom-ref": "crypto:b34f63ed-9782-5b40-8a3b-d3e94c945282",
+      "status": "needs-review",
+      "pqc-migration-candidate": false,
+      "fips-validation": "not-assessed",
+      "source-locations": [
+        "samples/crypto_demo.py:13:5",
+        "samples/crypto_demo.py:22:43",
+        "samples/crypto_demo.py:23:44",
+        "samples/crypto_demo.py:24:58",
+        "samples/crypto_demo.py:27:44",
+        "samples/crypto_demo.py:28:58"
+      ]
+    }
+  ]
+}

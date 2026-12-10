@@ -1,0 +1,209 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "serialNumber": "urn:uuid:075528e0-6751-442e-a891-aeb29a3c529e",
+  "metadata": {
+    "timestamp": "2026-12-10T20:04:50.711845+00:00",
+    "component": {
+      "type": "application",
+      "name": "Project Cipher",
+      "bom-ref": "cipher:application"
+    },
+    "properties": [
+      {
+        "name": "cipher:coverage",
+        "value": "Partial static discovery; algorithm variants and runtime use not verified"
+      },
+      {
+        "name": "cipher:finding-count",
+        "value": "13"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "AES",
+      "bom-ref": "crypto:c6e3fa49-6e66-5f27-ab6e-5cdec83b41b9",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "cipher:fips-validation",
+          "value": "not-assessed"
+        },
+        {
+          "name": "cipher:discovery-rule",
+          "value": "cipher-python-aes"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:16:11"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECC",
+      "bom-ref": "crypto:9a86ec77-d695-50c4-8e52-cf3d79d789ab",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "cipher:fips-validation",
+          "value": "not-assessed"
+        },
+        {
+          "name": "cipher:discovery-rule",
+          "value": "cipher-python-elliptic-curve"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:26:14"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:27:35"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:28:49"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "MD5",
+      "bom-ref": "crypto:36361907-780b-5238-9955-a4c6a3ec0fb9",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cipher:fips-validation",
+          "value": "not-assessed"
+        },
+        {
+          "name": "cipher:discovery-rule",
+          "value": "cipher-python-md5"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:11:5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "bom-ref": "crypto:7af299c2-5063-5ff8-b6e7-bc52700a48f4",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      },
+      "properties": [
+        {
+          "name": "cipher:fips-validation",
+          "value": "not-assessed"
+        },
+        {
+          "name": "cipher:discovery-rule",
+          "value": "cipher-python-rsa"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:21:15"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-1",
+      "bom-ref": "crypto:7b4a12bc-2a49-597d-b458-43eef30fb99f",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cipher:fips-validation",
+          "value": "not-assessed"
+        },
+        {
+          "name": "cipher:discovery-rule",
+          "value": "cipher-python-sha1"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:12:5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-2",
+      "bom-ref": "crypto:b34f63ed-9782-5b40-8a3b-d3e94c945282",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash"
+        }
+      },
+      "properties": [
+        {
+          "name": "cipher:fips-validation",
+          "value": "not-assessed"
+        },
+        {
+          "name": "cipher:discovery-rule",
+          "value": "cipher-python-sha2"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:13:5"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:22:43"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:23:44"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:24:58"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:27:44"
+        },
+        {
+          "name": "cipher:source-location",
+          "value": "samples/crypto_demo.py:28:58"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "cipher:application",
+      "dependsOn": [
+        "crypto:36361907-780b-5238-9955-a4c6a3ec0fb9",
+        "crypto:7af299c2-5063-5ff8-b6e7-bc52700a48f4",
+        "crypto:7b4a12bc-2a49-597d-b458-43eef30fb99f",
+        "crypto:9a86ec77-d695-50c4-8e52-cf3d79d789ab",
+        "crypto:b34f63ed-9782-5b40-8a3b-d3e94c945282",
+        "crypto:c6e3fa49-6e66-5f27-ab6e-5cdec83b41b9"
+      ]
+    }
+  ]
+}
